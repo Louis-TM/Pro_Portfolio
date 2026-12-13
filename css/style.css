@@ -241,3 +241,153 @@ body { overflow-x: hidden; }
 
     #about img { max-width: 220px; }
 }
+
+/* Portfolio content below the hero */
+section {
+    --accent: #0f409c;
+    --muted: #485972;
+    --line: #dbe4f1;
+    --tint: #edf4ff;
+    --surface: #fff;
+    --depth: 0 16px 42px -21px rgba(15, 52, 112, .28);
+    color: #14233d;
+}
+
+body.dark-mode section {
+    --accent: #89cff0;
+    --muted: #c3cbd6;
+    --line: #39434f;
+    --tint: #243342;
+    --surface: #1e1e1e;
+    --depth: 0 16px 42px -20px #000;
+    color: #f5f5f5;
+}
+
+section.py-5 {
+    padding-block: clamp(3rem, 6vw, 6rem) !important;
+}
+
+section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin: .85rem auto 2.25rem;
+    border-radius: 4px;
+    background: linear-gradient(100deg, var(--accent), #589bf5);
+}
+
+#about img, #video .ratio {
+    border-radius: 1.25rem !important;
+    box-shadow: var(--depth) !important;
+}
+
+#about img {
+    border: 5px solid var(--surface);
+    outline: 1px solid var(--line);
+}
+
+#about p, #projects .card-text {
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 68ch;
+}
+
+#projects, #contact {
+    background: #f4f7fc;
+}
+
+body.dark-mode :is(#projects, #contact) {
+    background: #16191e;
+}
+
+#projects .card {
+    --inset: clamp(1rem, 2vw, 1.75rem);
+    background: var(--surface);
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 1.35rem;
+    box-shadow: var(--depth) !important;
+    overflow: hidden;
+}
+
+#projects .card-img-top {
+    margin: .75rem .75rem 0;
+    width: calc(100% - 1.5rem);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--tint);
+    border-radius: .8rem;
+}
+
+#projects .card-body {
+    padding: var(--inset) var(--inset) 1rem;
+}
+
+#projects .card-title {
+    font-size: 1.45rem;
+    letter-spacing: -.03em;
+    font-weight: 700;
+}
+
+#projects .card > .d-flex {
+    padding: 0 var(--inset) 1.35rem !important;
+}
+
+#projects .badge {
+    color: var(--accent) !important;
+    background: var(--tint) !important;
+    font-weight: 600;
+    font-size: .8rem;
+    padding: .5em .8em;
+}
+
+#projects .card-footer {
+    margin-inline: var(--inset);
+    padding: 1.1rem 0;
+    background: transparent;
+    border-color: var(--line);
+}
+
+#projects .btn, #contact .btn {
+    padding: .6rem 1rem;
+    border-radius: .7rem;
+    font-size: .9rem;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--accent) !important;
+    border-color: var(--line);
+}
+
+#projects .btn:first-child, #projects .btn:hover, #contact .btn {
+    background: linear-gradient(115deg, #0f409c, #305ead);
+    border-color: transparent;
+    color: white !important;
+}
+
+#skills .skills-icons img {
+    width: 4rem;
+    height: 4rem;
+    padding: .9rem;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: var(--depth);
+}
+
+#contact :is(a, i) {
+    color: var(--accent) !important;
+}
+
+#contact .btn {
+    margin: .5rem auto 1.4rem !important;
+    padding: .8rem 1.5rem;
+}
