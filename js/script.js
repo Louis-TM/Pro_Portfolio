@@ -1,33 +1,25 @@
 let typed;
-let ytPlayer;
-
-function onYouTubeIframeAPIReady() {
-    ytPlayer = new YT.Player("ytPlayer", {
-        events: {
-            onReady: (e) => e.target.setVolume(25)
-        }
-    });
-}
-
-const frame = document.getElementById("ytPlayer");
 const cover = document.querySelector(".video-cover");
 
 cover.addEventListener("click", () => {
-    frame.src = frame.dataset.src + "&autoplay=1&playsinline=1";
-    frame.hidden = false;
+    const player = document.createElement("iframe");
+    player.title = "CRM · Louis Chartier";
+    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    player.allowFullscreen = true;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+
+    // Mount at full size before the embed measures its viewport.
     cover.hidden = true;
-    frame.focus();
-    if (!window.YT) {
-        const script = document.createElement("script");
-        script.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(script);
-    }
+    cover.after(player);
+    const bounds = cover.parentElement.getBoundingClientRect();
+    player.width = Math.round(bounds.width);
+    player.height = Math.round(bounds.height);
+    player.src = cover.dataset.src + "&autoplay=1&playsinline=1";
+    player.focus({ preventScroll: true });
 });
 
 document.addEventListener("languagechange", () => {
-    if (frame.hidden) return;
-    frame.removeAttribute("src");
-    frame.hidden = true;
+    cover.parentElement.querySelector("iframe")?.remove();
     cover.hidden = false;
 });
 
