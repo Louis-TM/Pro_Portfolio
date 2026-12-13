@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Louis Chartier | Frontend Developer</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/images/bg-mountain.jpg" fetchpriority="high">
     <link href="css/style.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
     
     </head>
     <body>
@@ -14,15 +15,18 @@
     <!-- Nav Section -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top gradient-bg">
     <div class="container">
-        <a class="navbar-brand" href="#"><span class="fw-bold">Louis Chartier</span></a>
+        <a class="navbar-brand" href="#"><svg class="summit" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6">
+            <path stroke="#83dcff" d="M16 24 27 7 38 25H26"/>
+            <path stroke="currentColor" d="M2 25 15 4 22 15M2 25H10L16 16"/>
+        </svg><span class="fw-bold">Louis Chartier</span></a>
 
         <div class="d-flex align-items-center ms-auto order-lg-last">
             <button type="button" id="langToggle" class="btn btn-sm btn-outline-light" aria-label="Changer la langue / Change language">FR</button>
             <div class="theme-toggle-wrapper ms-3">
-                <input type="checkbox" id="themeToggleSwitch" hidden>
+                <input type="checkbox" id="themeToggleSwitch" class="visually-hidden" aria-label="Dark mode / Mode sombre">
                 <label for="themeToggleSwitch" class="theme-switch">
-                    <i class="bi bi-moon-fill icon-moon"></i>
-                    <i class="bi bi-sun-fill icon-sun"></i>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11"/></svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
                     <span class="switch-slider"></span>
                 </label>
             </div>
@@ -85,7 +89,7 @@
             <div class="card h-100 shadow-sm">
             <div class="project-art art-cinema">
                 <div class="project-window">
-                    <img src="assets/images/Movie-Explorer.png" class="card-img-top" alt="Movie Explorer screenshot" data-i18n-alt="alt.movie">
+                    <img src="assets/thumbs/Movie-Explorer.webp" loading="lazy" decoding="async" class="card-img-top" alt="Movie Explorer screenshot" data-i18n-alt="alt.movie">
                 </div>
             </div>
             <div class="card-body">
@@ -110,7 +114,7 @@
             <div class="card h-100 shadow-sm">
             <div class="project-art art-social">
                 <div class="project-window">
-                    <img src="assets/images/TheSideline.png" class="card-img-top" alt="Twitter Clone screenshot" data-i18n-alt="alt.twitter">
+                    <img src="assets/thumbs/TheSideline.webp" loading="lazy" decoding="async" class="card-img-top" alt="Twitter Clone screenshot" data-i18n-alt="alt.twitter">
                 </div>
             </div>
             <div class="card-body">
@@ -137,7 +141,7 @@
             <div class="card h-100 shadow-sm">
             <div class="project-art art-property">
                 <div class="project-window">
-                    <img src="assets/images/Realtor.png" class="card-img-top" alt="Realtor Website screenshot" data-i18n-alt="alt.realtor">
+                    <img src="assets/thumbs/Realtor.webp" loading="lazy" decoding="async" class="card-img-top" alt="Realtor Website screenshot" data-i18n-alt="alt.realtor">
                 </div>
             </div>
             <div class="card-body">
@@ -163,7 +167,7 @@
             <div class="card h-100 shadow-sm">
             <div class="project-art art-events">
                 <div class="project-window">
-                    <img src="assets/images/Events-By-Paige-Ligris.png" class="card-img-top" alt="Internal System Management Application" data-i18n-alt="alt.internal">
+                    <img src="assets/thumbs/Events-By-Paige-Ligris.webp" loading="lazy" decoding="async" class="card-img-top" alt="Internal System Management Application" data-i18n-alt="alt.internal">
                 </div>
             </div>
             <div class="card-body">
@@ -186,7 +190,7 @@
             <div class="card h-100 shadow-sm">
             <div class="project-art art-market">
                 <div class="project-window">
-                    <img src="assets/images/Market.png" class="card-img-top" alt="Market Place screenshot" data-i18n-alt="alt.market">
+                    <img src="assets/thumbs/Market.webp" loading="lazy" decoding="async" class="card-img-top" alt="Market Place screenshot" data-i18n-alt="alt.market">
                 </div>
             </div>
             <div class="card-body">
@@ -212,8 +216,8 @@
     <div class="container">
         <h2 class="text-center mb-4" data-i18n="video.title">Video Presentation</h2>
         <div class="ratio ratio-16x9 mx-auto shadow rounded overflow-hidden" style="max-width: 800px;">
-            <iframe data-i18n-src="video.src"
-                src="https://www.youtube.com/embed/s5SVLmnr1t4?enablejsapi=1"
+            <iframe id="ytPlayer" data-i18n-src="video.src"
+                data-src="https://www.youtube.com/embed/s5SVLmnr1t4?enablejsapi=1"
                 title="Video presentation"
                 loading="lazy"
                 allow="accelerometer; encrypted-media; picture-in-picture"
@@ -229,27 +233,27 @@
             <h2 class="mb-4" data-i18n="skills.title">Skills</h2>
             <div class="skills-icons d-flex justify-content-center flex-wrap gap-3 align-items-center">
                 <!-- HTML5 -->
-                <img src="https://cdn.simpleicons.org/html5/E34F26" title="HTML5" alt="HTML5" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/html5/E34F26" title="HTML5" alt="HTML5" width="40" height="40" />
                 <!-- CSS3 -->
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3" alt="CSS3" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3" alt="CSS3" width="40" height="40" />
                 <!-- JavaScript -->
-                <img src="https://cdn.simpleicons.org/javascript/F7DF1E" title="JavaScript" alt="JavaScript" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/javascript/F7DF1E" title="JavaScript" alt="JavaScript" width="40" height="40" />
                 <!-- React -->
-                <img src="https://cdn.simpleicons.org/react/61DAFB" title="React" alt="React" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/react/61DAFB" title="React" alt="React" width="40" height="40" />
                 <!-- Tailwind CSS -->
-                <img src="https://cdn.simpleicons.org/tailwindcss/38B2AC" title="Tailwind CSS" alt="Tailwind CSS" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/tailwindcss/38B2AC" title="Tailwind CSS" alt="Tailwind CSS" width="40" height="40" />
                 <!-- Bootstrap -->
-                <img src="https://cdn.simpleicons.org/bootstrap/7952B3" title="Bootstrap" alt="Bootstrap" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/bootstrap/7952B3" title="Bootstrap" alt="Bootstrap" width="40" height="40" />
                 <!-- GitHub -->
-                <img src="https://cdn.simpleicons.org/github/181717" title="GitHub" alt="GitHub" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/github/181717" title="GitHub" alt="GitHub" width="40" height="40" />
                 <!-- MySQL -->
-                <img src="https://cdn.simpleicons.org/mysql" title="MySQL" alt="MySQL" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/mysql" title="MySQL" alt="MySQL" width="40" height="40" />
                 <!-- Node.js -->
-                <img src="https://cdn.simpleicons.org/node.js" title="Node.js" alt="Node.js" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/node.js" title="Node.js" alt="Node.js" width="40" height="40" />
                 <!-- Figma -->
-                <img src="https://cdn.simpleicons.org/figma" title="Figma" alt="Figma" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/figma" title="Figma" alt="Figma" width="40" height="40" />
                 <!-- PHP -->
-                <img src="https://cdn.simpleicons.org/php" title="PHP" alt="PHP" width="40" height="40" />
+                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/php" title="PHP" alt="PHP" width="40" height="40" />
             </div>
         </div>
     </section>
@@ -267,10 +271,10 @@
 
         <a href="assets/Louis_Chartier_Resume.pdf" data-i18n-href="contact.resumeHref" download class="btn btn-success mb-2" data-i18n="contact.resume">Download Resume</a>
         <div class="d-flex justify-content-center gap-3">
-        <a href="https://www.linkedin.com/in/louis-chartier-dev/" class="text-decoration-none" target="_blank">
+        <a aria-label="LinkedIn" href="https://www.linkedin.com/in/louis-chartier-dev/" class="text-decoration-none" target="_blank">
             <i class="bi bi-linkedin fs-3"></i>
         </a>
-        <a href="https://github.com/Louis-TM" class="text-decoration-none" target="_blank">
+        <a aria-label="GitHub" href="https://github.com/Louis-TM" class="text-decoration-none" target="_blank">
             <i class="bi bi-github fs-3"></i>
         </a>
         </div>
@@ -279,8 +283,17 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-3 gradient-bg">
-    <p class="mb-0" data-i18n="footer.text">© 2025 Louis Chartier. All rights reserved.</p>
+    <footer class="text-white gradient-bg">
+        <svg class="ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#82cfff" opacity=".14" d="M0 50 68 77 182 33 337 113 473 72 620 138 816 64 932 98 1120 21 1172 47 1251 11 1440 99V150H0Z"/>
+            <path fill="#04173d" opacity=".42" d="M0 104 144 55 278 109 359 91 498 139 701 104 816 147 1018 66 1100 89 1210 42 1290 75 1360 49 1440 82V150H0Z"/>
+        </svg>
+        <div class="container"><svg class="summit" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6">
+            <path stroke="#83dcff" d="M16 24 27 7 38 25H26"/>
+            <path stroke="currentColor" d="M2 25 15 4 22 15M2 25H10L16 16"/>
+        </svg>
+    <p class="mb-0" data-i18n="footer.text">© 2026 Louis Chartier. All rights reserved.</p>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -42,7 +42,7 @@ const translations = {
     "skills.title": "Skills",
     "contact.title": "Get in Touch",
     "contact.resumeHref": "assets/Louis_Chartier_Resume.pdf",
-    "footer.text": "© 2025 Louis Chartier. All rights reserved.",
+    "footer.text": `© ${new Date().getFullYear()} Louis Chartier. All rights reserved.`,
   },
   fr: {
     "meta.title": "Louis Chartier | Développeur Frontend",
@@ -87,7 +87,7 @@ const translations = {
     "skills.title": "Compétences",
     "contact.title": "Me joindre",
     "contact.resumeHref": "assets/Louis_Chartier_CV_FR.pdf",
-    "footer.text": "© 2025 Louis Chartier. Tous droits réservés.",
+    "footer.text": `© ${new Date().getFullYear()} Louis Chartier. Tous droits réservés.`,
   },
 };
 
@@ -114,18 +114,15 @@ function setLanguage(lang) {
   });
 
   document.querySelectorAll("[data-i18n-href]").forEach((el) => {
-  const href = dict[el.dataset.i18nHref];
-  if (href !== undefined) el.setAttribute("href", href);
-});
-
-document.querySelectorAll("[data-i18n-href]").forEach((el) => {
     const href = dict[el.dataset.i18nHref];
     if (href !== undefined) el.setAttribute("href", href);
   });
 
   document.querySelectorAll("[data-i18n-src]").forEach((el) => {
     const src = dict[el.dataset.i18nSrc];
-    if (src !== undefined && el.getAttribute("src") !== src) el.setAttribute("src", src);
+    if (src === undefined) return;
+    const attribute = el.hasAttribute("data-src") ? "data-src" : "src";
+    if (el.getAttribute(attribute) !== src) el.setAttribute(attribute, src);
   });
 
   document.title = dict["meta.title"];

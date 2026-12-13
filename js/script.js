@@ -9,10 +9,25 @@ function onYouTubeIframeAPIReady() {
     });
 }
 
-const ytScript = document.createElement("script");
-ytScript.src = "https://www.youtube.com/iframe_api";
-document.head.appendChild(ytScript);
+function loadVideoAPI() {
+    const frame = document.getElementById("ytPlayer");
+    frame.src = frame.dataset.src;
+    delete frame.dataset.src;
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(script);
+}
 
+if ("IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadVideoAPI();
+    }, { rootMargin: "500px" });
+    videoObserver.observe(document.getElementById("ytPlayer"));
+} else {
+    loadVideoAPI();
+}
 
 const typedStrings = {
     en: ["Full-Stack Developer", "React Enthusiast", "UI/UX Designer"],
