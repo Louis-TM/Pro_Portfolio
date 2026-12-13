@@ -13,7 +13,7 @@ const frame = document.getElementById("ytPlayer");
 const cover = document.querySelector(".video-cover");
 
 cover.addEventListener("click", () => {
-    frame.src = frame.dataset.src + "&autoplay=1";
+    frame.src = frame.dataset.src + "&autoplay=1&playsinline=1";
     frame.hidden = false;
     cover.hidden = true;
     frame.focus();
@@ -85,7 +85,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
         }
     }, { rootMargin: "0px 0px -5% 0px" });
 
-    document.querySelectorAll("section h2, #projects .col-md-6, .skills-icons, #about .row, #video .ratio")
+    document.querySelectorAll("section h2, #projects .col-md-6, .skills-icons, #about .row, #video .video-frame")
         .forEach(element => reveal.observe(element));
     document.querySelectorAll(".skills-icons").forEach(group => {
         Array.from(group.children).forEach((skill, index) => {

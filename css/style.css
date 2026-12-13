@@ -269,7 +269,7 @@ section h2::after {
     background: linear-gradient(100deg, var(--accent), #589bf5);
 }
 
-#about .headshot, #video .ratio {
+#about .headshot, #video .video-frame {
     border-radius: 1.25rem !important;
     box-shadow: var(--depth) !important;
 }
@@ -476,7 +476,7 @@ body.dark-mode #skills {
         animation: draw-accent .65s ease-out both;
     }
 
-    #about .row.in-view, #video .ratio.in-view,
+    #about .row.in-view, #video .video-frame.in-view,
     #projects .col-md-6.in-view {
         animation: rise-in .7s cubic-bezier(.2,.7,.25,1) backwards;
     }
@@ -684,17 +684,32 @@ footer .summit { flex: none; }
         radial-gradient(ellipse at 52% 90%, #255ca9, transparent 70%),
         linear-gradient(120deg, #071b40, #103675 52%, #071c44);
 }
-#video .ratio {
-    max-width: 840px;
-    border: 1px solid #ffffff55;
+#video .video-frame {
+    position: relative;
+    width: min(100%, 840px);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    container-type: inline-size;
+    background: #060e42;
+    outline: 1px solid #ffffff55;
     box-shadow: 0 24px 64px #02112b88 !important;
+}
+/* Keep both layers in the same box, including after YouTube initializes. */
+.video-frame > iframe, .video-frame > button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: none;
 }
 .video-cover {
     background: #071c44;
     color: white;
     text-align: left;
     border: 0;
-    padding: 0 7%;
+    padding: 0 5%;
 }
 .video-cover:focus-visible { outline: 4px solid white; outline-offset: -6px; }
 .video-cover img {
@@ -708,11 +723,14 @@ footer .summit { flex: none; }
     position: relative;
     display: grid;
     justify-items: start;
-    font-size: clamp(.85rem, 2.4vw, 1.35rem);
+    width: 43%;
+    font-size: clamp(.7rem, 3cqw, 1.35rem);
+    line-height: 1.22;
+    gap: 1.5cqw;
     text-shadow: 0 2px 10px #001433;
 }
 .video-copy strong {
-    font-size: clamp(1.65rem, 6vw, 3.7rem);
+    font-size: 7.3cqw;
     letter-spacing: -.05em;
     line-height: 1.2;
 }
@@ -720,9 +738,9 @@ footer .summit { flex: none; }
     display: flex;
     align-items: center;
     gap: .65em;
-    margin-top: 1.6em;
-    padding: .75em 1.15em;
-    font-size: clamp(.78rem, 1.6vw, 1rem);
+    margin-top: 1.4cqw;
+    padding: .72em .9em;
+    font-size: clamp(.69rem, 3.1cqw, 1rem);
     background: white;
     border-radius: 2em;
     color: #103675;
@@ -752,7 +770,7 @@ footer .summit { flex: none; }
     font-weight: 650;
     margin: 0;
 }
-.skill-group svg {
+.skill-group h3 svg {
     flex: none;
     width: 2.55rem;
     padding: .58rem;
@@ -768,7 +786,24 @@ footer .summit { flex: none; }
     margin: 0;
     padding: 0;
 }
+.skills-icons li::before {
+    content: "";
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: url("../assets/icons/skills.svg") var(--logo) / 900% 500% no-repeat;
+}
+.dark-mode .skills-icons li::before {
+    background-color: white;
+    border-radius: .2rem;
+    box-shadow: 0 0 0 2px white;
+}
 .skills-icons li {
+    flex: none;
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: .48rem;
     padding: .48rem .82rem;
     background: var(--surface);
     border: 1px solid var(--line);
