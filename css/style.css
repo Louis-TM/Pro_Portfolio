@@ -476,7 +476,7 @@ body.dark-mode #skills {
         animation: draw-accent .65s ease-out both;
     }
 
-    #about .row.in-view, #video .video-frame.in-view,
+    #about .row.in-view, #video .video-cover.in-view,
     #projects .col-md-6.in-view {
         animation: rise-in .7s cubic-bezier(.2,.7,.25,1) backwards;
     }
@@ -687,24 +687,51 @@ footer .summit { flex: none; }
 #video .video-frame {
     position: relative;
     width: min(100%, 840px);
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    container-type: inline-size;
     background: #060e42;
     outline: 1px solid #ffffff55;
     box-shadow: 0 24px 64px #02112b88 !important;
 }
-/* Keep both layers in the same box, including after YouTube initializes. */
-#video .video-frame > iframe, #video .video-frame > button {
-    position: absolute;
-    inset: 0;
+
+/* The cover and the player each size themselves in normal document flow. */
+.video-frame > iframe, .video-cover {
+    display: block;
     width: 100%;
-    height: 100%;
-    min-width: 100%;
-    min-height: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+.video-frame > iframe {
+    height: auto;
+    min-height: 225px;
+    background: black;
+}
+.video-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+.video-actions a {
+    color: white;
+    text-underline-offset: .2em;
+    padding-block: .7rem;
+}
+.video-toggle {
+    min-height: 46px;
+    min-width: 7rem;
     border: none;
+    border-radius: 2rem;
+    background: white;
+    color: #103675;
+    font-weight: 650;
+    touch-action: manipulation;
 }
 .video-cover {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: inherit;
     background: #071c44;
     color: white;
     text-align: left;

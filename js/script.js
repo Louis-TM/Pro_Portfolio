@@ -1,26 +1,84 @@
 let typed;
 const cover = document.querySelector(".video-cover");
 
-cover.addEventListener("click", () => {
-    const player = document.createElement("iframe");
-    player.title = "CRM · Louis Chartier";
-    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    player.allowFullscreen = true;
-    player.referrerPolicy = "strict-origin-when-cross-origin";
+const videoFrame = cover.parentElement;
+const actions = document.querySelector(".video-actions");
+const togglePlayback = actions.querySelector("button");
+const externalVideo = actions.querySelector("a");
+let player;
 
-    // Mount at full size before the embed measures its viewport.
-    cover.hidden = true;
-    cover.after(player);
-    const bounds = cover.parentElement.getBoundingClientRect();
-    player.width = Math.round(bounds.width);
-    player.height = Math.round(bounds.height);
-    player.src = cover.dataset.src + "&autoplay=1&playsinline=1";
-    player.focus({ preventScroll: true });
+function syncPlayback(state) {
+    const active = state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
+    togglePlayback.querySelector('[data-i18n="video.pause"]').hidden = !active;
+    togglePlayback.querySelector('[data-i18n="video.resume"]').hidden = active;
+}
+
+// Connect controls to the existing embed without replacing or resizing it.
+function onYouTubeIframeAPIReady() {
+    const iframe = videoFrame.querySelector("iframe");
+    if (!iframe || player) return;
+    player = new YT.Player(iframe, {
+        events: {
+            onReady(event) {
+                if (event.target !== player) return;
+                syncPlayback(player.getPlayerState());
+                togglePlayback.hidden = false;
+            },
+            onStateChange(event) {
+                if (event.target === player) syncPlayback(event.data);
+            },
+            onError(event) {
+                if (event.target === player) togglePlayback.hidden = true;
+            }
+        }
+    });
+}
+
+togglePlayback.addEventListener("click", () => {
+    if (!player) return;
+    const state = player.getPlayerState();
+    if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
+        player.pauseVideo();
+    } else {
+        player.playVideo();
+    }
 });
 
+cover.addEventListener("click", () => {
+    const url = new URL(cover.dataset.src);
+    externalVideo.href = "https://www.youtube.com/watch?v=" + url.pathname.split("/").pop();
+    url.searchParams.set("enablejsapi", "1");
+    url.searchParams.set("autoplay", "1");
+    url.searchParams.set("playsinline", "1");
+    url.searchParams.set("controls", "1");
+    if (location.origin !== "null") url.searchParams.set("origin", location.origin);
+
+    const iframe = document.createElement("iframe");
+    iframe.title = "CRM · Louis Chartier";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.src = url.href;
+    videoFrame.replaceChildren(iframe);
+    actions.hidden = false;
+    if (window.YT?.Player) {
+        onYouTubeIframeAPIReady();
+    } else if (!document.getElementById("youtube-api")) {
+        const script = document.createElement("script");
+        script.id = "youtube-api";
+        script.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(script);
+    }
+});
+
+externalVideo.addEventListener("click", () => player?.pauseVideo?.());
+
 document.addEventListener("languagechange", () => {
-    cover.parentElement.querySelector("iframe")?.remove();
-    cover.hidden = false;
+    player?.destroy();
+    player = null;
+    videoFrame.replaceChildren(cover);
+    actions.hidden = true;
+    togglePlayback.hidden = true;
 });
 
 const typedStrings = {
@@ -77,7 +135,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
         }
     }, { rootMargin: "0px 0px -5% 0px" });
 
-    document.querySelectorAll("section h2, #projects .col-md-6, .skills-icons, #about .row, #video .video-frame")
+    document.querySelectorAll("section h2, #projects .col-md-6, .skills-icons, #about .row, #video .video-cover")
         .forEach(element => reveal.observe(element));
     document.querySelectorAll(".skills-icons").forEach(group => {
         Array.from(group.children).forEach((skill, index) => {
