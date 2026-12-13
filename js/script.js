@@ -9,25 +9,27 @@ function onYouTubeIframeAPIReady() {
     });
 }
 
-function loadVideoAPI() {
-    const frame = document.getElementById("ytPlayer");
-    frame.src = frame.dataset.src;
-    delete frame.dataset.src;
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(script);
-}
+const frame = document.getElementById("ytPlayer");
+const cover = document.querySelector(".video-cover");
 
-if ("IntersectionObserver" in window) {
-    const videoObserver = new IntersectionObserver(([entry], observer) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        loadVideoAPI();
-    }, { rootMargin: "500px" });
-    videoObserver.observe(document.getElementById("ytPlayer"));
-} else {
-    loadVideoAPI();
-}
+cover.addEventListener("click", () => {
+    frame.src = frame.dataset.src + "&autoplay=1";
+    frame.hidden = false;
+    cover.hidden = true;
+    frame.focus();
+    if (!window.YT) {
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(script);
+    }
+});
+
+document.addEventListener("languagechange", () => {
+    if (frame.hidden) return;
+    frame.removeAttribute("src");
+    frame.hidden = true;
+    cover.hidden = false;
+});
 
 const typedStrings = {
     en: ["Full-Stack Developer", "React Enthusiast", "UI/UX Designer"],
@@ -85,7 +87,9 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 
     document.querySelectorAll("section h2, #projects .col-md-6, .skills-icons, #about .row, #video .ratio")
         .forEach(element => reveal.observe(element));
-    document.querySelectorAll(".skills-icons img").forEach((icon, index) => {
-        icon.style.setProperty("--delay", index * 45 + "ms");
+    document.querySelectorAll(".skills-icons").forEach(group => {
+        Array.from(group.children).forEach((skill, index) => {
+            skill.style.setProperty("--delay", index * 35 + "ms");
+        });
     });
 }

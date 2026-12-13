@@ -8,8 +8,20 @@ const translations = {
     "hero.title": "Hi, I'm <strong>Louis Chartier</strong>",
     "hero.cta": "View My Work",
     "about.title": "About Me",
-    "about.text":
-      "Full Stack Developer with a strong frontend focus and a track record of delivering production-grade web applications, including a deployed CRM-based event planning platform built with React, Spring Boot, and PostgreSQL. Owns projects end-to-end, from requirements and database design through deployment and iteration, while managing client relationships and architectural decisions independently. Bilingual (EN/FR), detail-oriented, and experienced with AI-assisted development workflows. Actively seeking frontend, full stack, or software development roles.",
+    "about.status": "Open to opportunities",
+    "about.heading": "Full-stack developer in Montréal",
+    "about.text": "I’m Louis. I build web apps in English and French, with a focus on the front end. My favourite part of a project is sitting down with someone, learning how they work and building something that makes their day easier.",
+    "about.work": "For an event planner, I replaced a collection of spreadsheets with a CRM she uses to manage clients, vendors and events. I built it from the PostgreSQL database and Spring Boot API to the React interface.",
+    "about.crm": "CRM in production",
+    "video.role": "Full-stack developer",
+    "video.play": "Play introduction",
+    "skills.responsive": "Responsive Design",
+    "skills.communication": "Client Communication",
+    "skills.group0": "Languages",
+    "skills.group1": "Frontend",
+    "skills.group2": "Backend & APIs",
+    "skills.group3": "Dev Tools",
+    "skills.group4": "Design & Process",
     "projects.title": "Projects",
     "alt.movie": "Movie Explorer screenshot",
     "alt.twitter": "Twitter Clone screenshot",
@@ -53,8 +65,20 @@ const translations = {
     "hero.title": "Bonjour, je suis <strong>Louis Chartier</strong>",
     "hero.cta": "Voir mes projets",
     "about.title": "À propos de moi",
-    "about.text":
-      "Développeur Full Stack avec une forte orientation frontend et une expérience de livraison d'applications web de qualité production, dont une plateforme de planification d'événements de type CRM déployée, construite avec React, Spring Boot et PostgreSQL. Prend en charge ses projets de bout en bout, de l'analyse des besoins et de la conception de la base de données jusqu'au déploiement et aux itérations, tout en gérant seul les relations clients et les décisions d'architecture. Bilingue (EN/FR), minutieux et à l'aise avec les flux de développement assistés par l'IA. À la recherche active d'un poste en développement frontend, full stack ou logiciel.",
+    "about.status": "Disponible pour un nouveau poste",
+    "about.heading": "Développeur full stack à Montréal",
+    "about.text": "Moi, c’est Louis. Je crée des applications Web en français et en anglais, avec un intérêt particulier pour le développement front-end. Ce que je préfère, c’est prendre le temps de comprendre comment les gens travaillent pour leur simplifier la vie.",
+    "about.work": "Pour une organisatrice d’événements, j’ai remplacé plusieurs fichiers Excel par un CRM qu’elle utilise pour gérer ses clients, ses fournisseurs et ses événements. J’ai conçu la base de données PostgreSQL, l’API Spring Boot et l’interface React.",
+    "about.crm": "CRM en production",
+    "video.role": "Développeur full stack",
+    "video.play": "Voir ma présentation",
+    "skills.responsive": "Conception adaptative",
+    "skills.communication": "Communication client",
+    "skills.group0": "Langages",
+    "skills.group1": "Front-end",
+    "skills.group2": "Back-end et API",
+    "skills.group3": "Outils de développement",
+    "skills.group4": "Design et méthodes",
     "projects.title": "Projets",
     "alt.movie": "Capture d'écran de Movie Explorer",
     "alt.twitter": "Capture d'écran du clone de Twitter",
@@ -121,8 +145,7 @@ function setLanguage(lang) {
   document.querySelectorAll("[data-i18n-src]").forEach((el) => {
     const src = dict[el.dataset.i18nSrc];
     if (src === undefined) return;
-    const attribute = el.hasAttribute("data-src") ? "data-src" : "src";
-    if (el.getAttribute(attribute) !== src) el.setAttribute(attribute, src);
+    el.dataset.src = src;
   });
 
   document.title = dict["meta.title"];

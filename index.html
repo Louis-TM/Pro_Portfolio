@@ -63,18 +63,24 @@
     <section id="about" class="py-5">
     <div class="container">
         <h2 class="text-center mb-4" data-i18n="about.title">About Me</h2>
-        <div class="row align-items-center">
-        <div class="col-md-4 text-center">
-            <img src="assets/images/React-photo.jpeg" class="img-fluid rounded mb-3 shadow" alt="Louis Chartier" width="300">
-        </div>
-        <div class="col-md-8">
-            <p data-i18n="about.text">Full Stack Developer with a strong frontend focus and a track record of delivering production-grade web applications, including a
-                deployed CRM-based event planning platform built with React, Spring Boot, and PostgreSQL. Owns projects end-to-end, from
-                requirements and database design through deployment and iteration, while managing client relationships and architectural
-                decisions independently. Bilingual (EN/FR), detail-oriented, and experienced with AI-assisted development workflows. Actively
-                seeking frontend, full stack, or software development roles.
-            </p>
-        </div>
+        <div class="row profile align-items-center mx-auto">
+            <div class="col-lg-5">
+                <div class="portrait">
+                    <img class="headshot" src="assets/images/louis-chartier.jpg" alt="Louis Chartier" width="400" height="400" loading="lazy">
+                    <img class="tech react" src="assets/images/react.svg" alt="" width="60" height="60">
+                    <img class="tech js" src="assets/images/javascript.svg" alt="" width="60" height="60">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <span class="availability" data-i18n="about.status">Open to opportunities</span>
+                <h3 data-i18n="about.heading">Full-stack developer in Montréal</h3>
+                <p data-i18n="about.text">I’m Louis. I build web apps in English and French, with a focus on the front end. My favourite part of a project is sitting down with someone, learning how they work and building something that makes their day easier.</p>
+                <p data-i18n="about.work">For an event planner, I replaced a collection of spreadsheets with a CRM she uses to manage clients, vendors and events. I built it from the PostgreSQL database and Spring Boot API to the React interface.</p>
+                <div class="credentials">
+                    <span>Microsoft Certified: Azure Fundamentals</span>
+                    <span data-i18n="about.crm">CRM in production</span>
+                </div>
+            </div>
         </div>
     </div>
     </section>
@@ -215,45 +221,95 @@
     <section id="video" class="py-5">
     <div class="container">
         <h2 class="text-center mb-4" data-i18n="video.title">Video Presentation</h2>
-        <div class="ratio ratio-16x9 mx-auto shadow rounded overflow-hidden" style="max-width: 800px;">
-            <iframe id="ytPlayer" data-i18n-src="video.src"
-                data-src="https://www.youtube.com/embed/s5SVLmnr1t4?enablejsapi=1"
-                title="Video presentation"
-                loading="lazy"
-                allow="accelerometer; encrypted-media; picture-in-picture"
-                allowfullscreen>
-            </iframe>
+        <div class="ratio ratio-16x9 mx-auto overflow-hidden">
+            <iframe hidden id="ytPlayer" data-i18n-src="video.src" title="Louis Chartier"
+                allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <button class="video-cover" type="button">
+                <img src="assets/thumbs/summit.webp" loading="lazy" alt="">
+                <span class="video-copy">
+                    <strong>Louis Chartier</strong>
+                    <span data-i18n="video.role">Full-stack developer</span>
+                    <span class="play" data-i18n="video.play">Play introduction</span>
+                </span>
+            </button>
         </div>
     </div>
-</section>
+    </section>
 
-    <!-- Skills Section -->
     <section id="skills" class="py-5">
-        <div class="container text-center">
-            <h2 class="mb-4" data-i18n="skills.title">Skills</h2>
-            <div class="skills-icons d-flex justify-content-center flex-wrap gap-3 align-items-center">
-                <!-- HTML5 -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/html5/E34F26" title="HTML5" alt="HTML5" width="40" height="40" />
-                <!-- CSS3 -->
-                <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3" alt="CSS3" width="40" height="40" />
-                <!-- JavaScript -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/javascript/F7DF1E" title="JavaScript" alt="JavaScript" width="40" height="40" />
-                <!-- React -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/react/61DAFB" title="React" alt="React" width="40" height="40" />
-                <!-- Tailwind CSS -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/tailwindcss/38B2AC" title="Tailwind CSS" alt="Tailwind CSS" width="40" height="40" />
-                <!-- Bootstrap -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/bootstrap/7952B3" title="Bootstrap" alt="Bootstrap" width="40" height="40" />
-                <!-- GitHub -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/github/181717" title="GitHub" alt="GitHub" width="40" height="40" />
-                <!-- MySQL -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/mysql" title="MySQL" alt="MySQL" width="40" height="40" />
-                <!-- Node.js -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/node.js" title="Node.js" alt="Node.js" width="40" height="40" />
-                <!-- Figma -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/figma" title="Figma" alt="Figma" width="40" height="40" />
-                <!-- PHP -->
-                <img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/php" title="PHP" alt="PHP" width="40" height="40" />
+        <div class="container">
+            <h2 class="text-center" data-i18n="skills.title">Skills</h2>
+            <div class="skill-list mx-auto">
+                <div class="skill-group">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span data-i18n="skills.group0">Languages</span></h3>
+                    <ul class="skills-icons">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript ES6+</li>
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>PHP</li>
+                        <li>SQL</li>
+                        <li>C#</li>
+                        <li>.NET</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 4h20v16H2zM2 9h20M9 9v11"/></svg><span data-i18n="skills.group1">Frontend</span></h3>
+                    <ul class="skills-icons">
+                        <li>React</li>
+                        <li>Angular</li>
+                        <li>jQuery</li>
+                        <li>Bootstrap</li>
+                        <li>Tailwind CSS</li>
+                        <li>SCSS/SASS</li>
+                        <li>FXML</li>
+                        <li data-i18n="skills.responsive">Responsive Design</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM7 7h1m-1 10h1"/></svg><span data-i18n="skills.group2">Backend & APIs</span></h3>
+                    <ul class="skills-icons">
+                        <li>Spring Boot</li>
+                        <li>Node.js</li>
+                        <li>Python APIs</li>
+                        <li>RESTful APIs</li>
+                        <li>JWT</li>
+                        <li>Spring Security</li>
+                        <li>Axios</li>
+                        <li>Fetch</li>
+                        <li>JSON</li>
+                        <li>MySQL</li>
+                        <li>PostgreSQL</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg><span data-i18n="skills.group3">Dev Tools</span></h3>
+                    <ul class="skills-icons">
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>VS Code</li>
+                        <li>IntelliJ IDEA</li>
+                        <li>Postman</li>
+                        <li>pgAdmin</li>
+                        <li>Cursor AI</li>
+                        <li>Railway</li>
+                        <li>npm</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span data-i18n="skills.group4">Design & Process</span></h3>
+                    <ul class="skills-icons">
+                        <li>Figma</li>
+                        <li>Adobe XD</li>
+                        <li>Adobe Creative Cloud</li>
+                        <li>Trello</li>
+                        <li>Agile/Scrum</li>
+                        <li>MVC</li>
+                        <li data-i18n="skills.communication">Client Communication</li>
+                        <li>UI/UX</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
