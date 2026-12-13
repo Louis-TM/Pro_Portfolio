@@ -57,3 +57,20 @@ window.addEventListener("scroll", function() {
     const hero = document.querySelector(".hero-section");
     hero.style.backgroundPositionY = -(scrolled * 0.5) + "px";
 });
+
+// Reveal each group once. Without observer support, content stays visible.
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("in-view");
+            reveal.unobserve(entry.target);
+        }
+    }, { rootMargin: "0px 0px -5% 0px" });
+
+    document.querySelectorAll("section h2, #projects .col-md-6, .skills-icons, #about .row, #video .ratio")
+        .forEach(element => reveal.observe(element));
+    document.querySelectorAll(".skills-icons img").forEach((icon, index) => {
+        icon.style.setProperty("--delay", index * 45 + "ms");
+    });
+}

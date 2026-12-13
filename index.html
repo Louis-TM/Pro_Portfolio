@@ -56,7 +56,7 @@
     </header>
 
     <!-- About Section -->
-    <section id="about" class="py-5" data-aos="fade-up">
+    <section id="about" class="py-5">
     <div class="container">
         <h2 class="text-center mb-4" data-i18n="about.title">About Me</h2>
         <div class="row align-items-center">
@@ -76,14 +76,18 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-5" data-aos="fade-up">
+    <section id="projects" class="py-5">
     <div class="container">
         <h2 class="text-center mb-4" data-i18n="projects.title">Projects</h2>
         <div class="row g-4">
         <!-- Project 1 -->
         <div class="col-md-6">
             <div class="card h-100 shadow-sm">
-            <img src="assets/images/Movie-Explorer.png" class="card-img-top" alt="Movie Explorer screenshot" data-i18n-alt="alt.movie" height="320">
+            <div class="project-art art-cinema">
+                <div class="project-window">
+                    <img src="assets/images/Movie-Explorer.png" class="card-img-top" alt="Movie Explorer screenshot" data-i18n-alt="alt.movie">
+                </div>
+            </div>
             <div class="card-body">
                 <h5 class="card-title">Movie Explorer</h5>
                 <p class="card-text" data-i18n="p1.desc">A React app using the TMDB API to explore and favorite movies. Responsive and mobile-friendly.</p>
@@ -104,7 +108,11 @@
         </div>
         <div class="col-md-6">
             <div class="card h-100 shadow-sm">
-            <img src="assets/images/TheSideline.png" class="card-img-top" alt="Twitter Clone screenshot" data-i18n-alt="alt.twitter" height="320">
+            <div class="project-art art-social">
+                <div class="project-window">
+                    <img src="assets/images/TheSideline.png" class="card-img-top" alt="Twitter Clone screenshot" data-i18n-alt="alt.twitter">
+                </div>
+            </div>
             <div class="card-body">
                 <h5 class="card-title" data-i18n="p2.title">Twitter Clone</h5>
                 <p class="card-text" data-i18n="p2.desc">Twitter clone using React + Vite, Python FastAPI, and MySQL. Responsive and mobile-friendly.</p>
@@ -127,7 +135,11 @@
         <!-- Project 2 -->
         <div class="col-md-6">
             <div class="card h-100 shadow-sm">
-            <img src="assets/images/Realtor.png" class="card-img-top" alt="Realtor Website screenshot" data-i18n-alt="alt.realtor" height="320">
+            <div class="project-art art-property">
+                <div class="project-window">
+                    <img src="assets/images/Realtor.png" class="card-img-top" alt="Realtor Website screenshot" data-i18n-alt="alt.realtor">
+                </div>
+            </div>
             <div class="card-body">
                 <h5 class="card-title" data-i18n="p3.title">Realtor Website</h5>
                 <p class="card-text" data-i18n="p3.desc">A PHP & MySQL real estate site with dynamic listings, contact forms, and a mobile-first UI. Built with HTML, CSS, and vanilla PHP for full-stack functionality.</p>
@@ -149,7 +161,11 @@
         <!-- Project 3 -->
         <div class="col-md-6">
             <div class="card h-100 shadow-sm">
-            <img src="assets/images/Events-By-Paige-Ligris.png" class="card-img-top" alt="Internal System Management Application" data-i18n-alt="alt.internal" height="320">
+            <div class="project-art art-events">
+                <div class="project-window">
+                    <img src="assets/images/Events-By-Paige-Ligris.png" class="card-img-top" alt="Internal System Management Application" data-i18n-alt="alt.internal">
+                </div>
+            </div>
             <div class="card-body">
                 <h5 class="card-title" data-i18n="p4.title">Internal System Management Application</h5>
                 <p class="card-text" data-i18n="p4.desc">A React + Spring Boot application customly designed to fit a businesses needs. Centralized management platform with a CRM approach.</p>
@@ -165,11 +181,14 @@
             </div>
             </div>
             </div>
-        </div>
-        <!-- Project 4 -->
+        <!-- Project 5 -->
         <div class="col-md-6">
             <div class="card h-100 shadow-sm">
-            <img src="assets/images/Market.png" class="card-img-top img-market" alt="Market Place screenshot" data-i18n-alt="alt.market" height="320">
+            <div class="project-art art-market">
+                <div class="project-window">
+                    <img src="assets/images/Market.png" class="card-img-top" alt="Market Place screenshot" data-i18n-alt="alt.market">
+                </div>
+            </div>
             <div class="card-body">
                 <h5 class="card-title" data-i18n="p5.title">Market Place</h5>
                 <p class="card-text" data-i18n="p5.desc">Marketplace demo built with Angular, showcasing product browsing, search/filter/sort, a persistent cart, and a mock authentication flow. Built with standalone components and signals for reactive state management, with a fully custom, responsive design.</p>
@@ -189,7 +208,7 @@
     </section>
 
 
-    <section id="video" class="py-5" data-aos="fade-up">
+    <section id="video" class="py-5">
     <div class="container">
         <h2 class="text-center mb-4" data-i18n="video.title">Video Presentation</h2>
         <div class="ratio ratio-16x9 mx-auto shadow rounded overflow-hidden" style="max-width: 800px;">
@@ -205,7 +224,7 @@
 </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-5" data-aos="fade-up">
+    <section id="skills" class="py-5">
         <div class="container text-center">
             <h2 class="mb-4" data-i18n="skills.title">Skills</h2>
             <div class="skills-icons d-flex justify-content-center flex-wrap gap-3 align-items-center">
@@ -236,7 +255,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-5" data-aos="fade-up">
+    <section id="contact" class="py-5">
     <div class="container text-center">
         <h2 class="mb-3" data-i18n="contact.title">Get in Touch</h2>
         <p>
@@ -268,8 +287,5 @@
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="js/script.js"></script>
     <script src="js/i18n.js"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init();</script>
     </body>
 </html>
